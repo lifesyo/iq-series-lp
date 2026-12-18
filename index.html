@@ -2,385 +2,383 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="index,follow">
-<meta name="description" content="動く作戦板、試合スタッツ、映像へのタグ付け。中学女子バスケの現場で毎日使うために作られた3つの指導支援アプリ。月額980円で3本とも使えます。">
-<title>IQ Series｜中学女子バスケの指導支援アプリ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IQ Series</title>
+<meta name="claude:search" content="バスケットボール指導アプリ IQ Series（Draw IQ・Stat IQ・Play IQ）の紹介ページ。黒基調のスポーツテック風デザインで、Draw IQの3Dアニメーション機能、Stat IQとPlay IQの使い方を動画とステップで解説し、各アプリの機能、月額料金、始め方を掲載。作戦板アプリ、スタッツ記録、映像タグ付けのランディングページ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
-  :root{
-    --ground:#F1F2F5;
-    --surface:#FFFFFF;
-    --surface-2:#E9EBF0;
-    --ink:#161A21;
-    --ink-2:#4A515E;
-    --ink-3:#7A8290;
-    --line:#D6DAE2;
-    --blue:#1B3A6B;      /* 判断 */
-    --blue-soft:#2F5D9E;
-    --orange:#D9701F;    /* 認知 */
-    --purple:#6B4A9E;    /* 選択 */
-    --pink:#C2497E;      /* 実行 */
-    --green:#2E7D5B;
-    --shadow:0 1px 2px rgba(22,26,33,.06), 0 8px 24px rgba(22,26,33,.06);
-    --maxw:1080px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --ground:#0F131A;
-      --surface:#161C25;
-      --surface-2:#1E2632;
-      --ink:#E9EDF3;
-      --ink-2:#AAB4C2;
-      --ink-3:#7C8797;
-      --line:#2A3441;
-      --blue:#7FA8E8;
-      --blue-soft:#5E8CD4;
-      --orange:#E8975A;
-      --purple:#A98FDC;
-      --pink:#E087B1;
-      --green:#5DBE92;
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
-    }
-  }
-  :root[data-theme="dark"]{
-    --ground:#0F131A;
-    --surface:#161C25;
-    --surface-2:#1E2632;
-    --ink:#E9EDF3;
-    --ink-2:#AAB4C2;
-    --ink-3:#7C8797;
-    --line:#2A3441;
-    --blue:#7FA8E8;
-    --blue-soft:#5E8CD4;
-    --orange:#E8975A;
-    --purple:#A98FDC;
-    --pink:#E087B1;
-    --green:#5DBE92;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
-  }
-
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--ground); color:var(--ink);
-    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-    font-size:16px; line-height:1.85; letter-spacing:.01em;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--maxw); margin:0 auto; padding-inline:20px}
-  section{padding-block:clamp(56px,8vw,96px)}
-  a{color:inherit}
-  h1,h2,h3{text-wrap:balance; margin:0}
-  .mono{font-family:"Barlow Condensed","Barlow",sans-serif; letter-spacing:.08em; text-transform:uppercase}
-  .eyebrow{
-    font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:13px;
-    letter-spacing:.22em; text-transform:uppercase; color:var(--blue-soft);
-  }
-
-  /* ---------- hero ---------- */
-  .hero{position:relative; overflow:hidden; padding-block:clamp(56px,9vw,104px) clamp(48px,7vw,80px)}
-  .courtlines{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.5}
-  .hero .wrap{position:relative}
-  .mark{display:flex; align-items:baseline; gap:10px; margin-bottom:34px}
-  .mark .a{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:30px; letter-spacing:.06em; color:var(--blue)}
-  .mark .b{font-family:"Barlow Condensed",sans-serif; font-weight:500; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-3)}
-  h1{
-    font-size:clamp(32px,6.2vw,58px); font-weight:900; line-height:1.28;
-    letter-spacing:-.01em; margin-bottom:22px;
-  }
-  h1 .hl{color:var(--orange)}
-  .lede{font-size:clamp(15px,1.7vw,18px); color:var(--ink-2); max-width:34em; margin-bottom:34px}
-  .cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
-  .btn{
-    display:inline-flex; align-items:center; gap:9px; padding:13px 24px; border-radius:999px;
-    font-weight:700; font-size:15px; text-decoration:none; border:1.5px solid transparent;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .btn:hover{transform:translateY(-1px)}
-  .btn-a{background:var(--blue); color:#fff; box-shadow:var(--shadow)}
-  :root[data-theme="dark"] .btn-a, :root:not([data-theme="light"]) .btn-a{color:#0F131A}
-  @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .btn-a{color:#fff}}
-  .btn-b{border-color:var(--line); color:var(--ink); background:var(--surface)}
-  .cta-note{font-size:13px; color:var(--ink-3); width:100%; margin-top:4px}
-
-  /* ---------- pains ---------- */
-  .pains{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .pain{padding:26px 24px 26px 0; border-right:1px solid var(--line)}
-  .pain:last-child{border-right:0; padding-right:0}
-  .pain:not(:first-child){padding-left:24px}
-  .pain p{margin:0; font-size:15px; color:var(--ink-2)}
-  .pain strong{display:block; color:var(--ink); font-size:16px; font-weight:700; margin-bottom:4px}
-  @media (max-width:760px){
-    .pains{grid-template-columns:1fr}
-    .pain{border-right:0; border-bottom:1px solid var(--line); padding:20px 0}
-    .pain:not(:first-child){padding-left:0}
-    .pain:last-child{border-bottom:0}
-  }
-
-  /* ---------- section head ---------- */
-  .shead{margin-bottom:38px}
-  .shead h2{font-size:clamp(24px,3.4vw,34px); font-weight:900; line-height:1.4; margin:10px 0 12px}
-  .shead p{margin:0; color:var(--ink-2); max-width:40em; font-size:15px}
-
-  /* ---------- apps ---------- */
-  .tierlabel{
-    display:flex; align-items:center; gap:12px; margin:0 0 18px;
-    font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:14px; letter-spacing:.18em; text-transform:uppercase;
-  }
-  .tierlabel::after{content:""; flex:1; height:1px; background:var(--line)}
-  .free .tierlabel{color:var(--green)}
-  .paid .tierlabel{color:var(--blue-soft)}
-
-  .grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
-  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
-  @media (max-width:820px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
-
-  .app{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:22px 22px 20px; display:flex; flex-direction:column; gap:10px;
-  }
-  .app.lite{background:transparent; border-style:dashed}
-  .app h3{font-size:19px; font-weight:900; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-  .app h3 .en{font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3)}
-  .app p{margin:0; font-size:14.5px; color:var(--ink-2); flex:1}
-  .feat{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
-  .feat li{font-size:12.5px; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:3px 9px}
-  .applink{font-size:13.5px; font-weight:700; color:var(--blue-soft); text-decoration:none; margin-top:2px}
-  .applink:hover{text-decoration:underline}
-  .addon{
-    margin-top:12px; padding:12px 14px; border-left:3px solid var(--purple);
-    background:var(--surface-2); border-radius:0 8px 8px 0; font-size:13.5px; color:var(--ink-2);
-  }
-  .addon b{color:var(--ink)}
-
-  /* ---------- framework ---------- */
-  .fw{background:var(--surface); border-radius:18px; padding:clamp(24px,4vw,40px); border:1px solid var(--line)}
-  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:26px}
-  @media (max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
-  .step{padding-top:14px; border-top:4px solid var(--c)}
-  .step .jp{font-size:19px; font-weight:900; color:var(--c); line-height:1.4}
-  .step .en{font-family:"Barlow Condensed",sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3)}
-  .step p{margin:6px 0 0; font-size:13.5px; color:var(--ink-2)}
-
-  /* ---------- pricing ---------- */
-  .plans{display:grid; grid-template-columns:1fr 1.25fr; gap:16px; align-items:start}
-  .plans.single{grid-template-columns:minmax(0,560px); justify-content:center}
-  @media (max-width:820px){.plans{grid-template-columns:1fr}}
-  .plan{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px}
-  .plan.main{border:2px solid var(--blue); box-shadow:var(--shadow)}
-  .plan .pname{font-weight:900; font-size:18px; margin-bottom:6px}
-  .plan .ptag{font-size:13px; color:var(--ink-3); margin-bottom:18px}
-  .price{display:flex; align-items:baseline; gap:6px; font-family:"Barlow",sans-serif; font-variant-numeric:tabular-nums}
-  .price .n{font-size:44px; font-weight:700; letter-spacing:-.02em; line-height:1}
-  .price .u{font-size:15px; color:var(--ink-2); font-family:"Zen Kaku Gothic New",sans-serif}
-  .price-sub{font-size:13.5px; color:var(--ink-2); margin-top:8px}
-  .plist{list-style:none; margin:20px 0 0; padding:0; display:flex; flex-direction:column; gap:9px}
-  .plist li{font-size:14.5px; color:var(--ink-2); padding-left:22px; position:relative}
-  .plist li::before{content:"–"; position:absolute; left:6px; color:var(--blue-soft); font-weight:700}
-  .legacy{margin-top:18px; font-size:13px; color:var(--ink-2); background:var(--surface-2); padding:12px 14px; border-radius:10px}
-  .legacy b{color:var(--ink)}
-
-  /* ---------- maker ---------- */
-  .maker{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,48px); align-items:start}
-  @media (max-width:820px){.maker{grid-template-columns:1fr}}
-  .maker p{color:var(--ink-2); font-size:15px; margin:0 0 14px}
-  .facts{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line)}
-  .fact{display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid var(--line); font-size:14px}
-  .fact .k{color:var(--ink-3)}
-  .fact .v{font-weight:700; text-align:right}
-
-  /* ---------- steps to start ---------- */
-  .flow{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; counter-reset:f}
-  @media (max-width:760px){.flow{grid-template-columns:1fr}}
-  .fstep{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px}
-  .fstep .num{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:13px; letter-spacing:.2em; color:var(--orange)}
-  .fstep h3{font-size:16px; font-weight:700; margin:6px 0 6px}
-  .fstep p{margin:0; font-size:14px; color:var(--ink-2)}
-
-  /* ---------- footer ---------- */
-  footer{border-top:1px solid var(--line); padding-block:36px 44px; color:var(--ink-3); font-size:13.5px}
-  .flinks{display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:18px}
-  .flinks a{text-decoration:none; color:var(--ink-2)}
-  .flinks a:hover{text-decoration:underline}
-  .flinks span{color:var(--ink-3)}
-  a:focus-visible,.btn:focus-visible{outline:2px solid var(--orange); outline-offset:3px; border-radius:6px}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:dark;--bg:#07080a;--s1:#0f1114;--s2:#16191d;--line:#24282e;--ink:#f4f5f6;--ink2:#a3a9b1;--ink3:#6b727c;--acc:#2ee06e;--acc2:#e23a4a;--w:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+.in{max-width:var(--w);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.en{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--acc);color:#04130a}
+.btn.g{border:1px solid #3a3f46;color:var(--ink)}
+.btn.g:hover{background:#ffffff10}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+section{padding-block:clamp(72px,11vw,140px)}
+.kick{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:14px}
+.h2{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.sub{color:var(--ink2);max-width:36em;margin:18px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <svg class="courtlines" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke-width="2" opacity="0.30">
-      <path d="M-20 60 H1220" stroke="var(--blue)"/>
-      <path d="M-20 470 H1220" stroke="var(--blue)"/>
-      <path d="M600 60 V470" stroke="var(--blue)"/>
-      <circle cx="600" cy="265" r="86" stroke="var(--blue)"/>
-      <path d="M120 170 H300 V360 H120" stroke="var(--orange)"/>
-      <path d="M1080 170 H900 V360 H1080" stroke="var(--orange)"/>
-      <path d="M-20 120 A 250 250 0 0 1 -20 410" stroke="var(--pink)"/>
-      <path d="M1220 120 A 250 250 0 0 0 1220 410" stroke="var(--pink)"/>
-      <path d="M60 30 H1140" stroke="var(--purple)" opacity="0.7"/>
-      <path d="M60 500 H1140" stroke="var(--purple)" opacity="0.7"/>
-    </g>
-  </svg>
+<style>
+nav{position:sticky;top:0;z-index:20;background:#07080acc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
+nav .in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:block}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px;color:var(--ink2)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="in">
+  <a class="logo en" href="#top"><i></i>IQ SERIES</a>
+  <ul><li><a href="#3d">Draw IQ 3D</a></li><li><a href="#stat">Stat IQ</a></li><li><a href="#play">Play IQ</a></li><li><a href="#pricing">料金</a></li><li><a href="#maker">開発者</a></li></ul>
+  <a class="btn p" href="https://draw-iq-iota.vercel.app">無料ではじめる</a>
+</div></nav>
 
-  <div class="wrap">
-    <div class="mark">
-      <span class="a">IQ SERIES</span>
-      <span class="b">Basketball Coaching Tools</span>
-    </div>
-    <h1>顧問の時間を、<br><span class="hl">コート</span>に戻す。</h1>
-    <p class="lede">動く作戦板、試合スタッツ、映像へのタグ付け。中学女子バスケの現場で毎日使うために作られた3つの道具です。準備と振り返りに消えていた時間を、選手を見る時間に変えます。</p>
+<style>
+.hero{position:relative;padding-block:clamp(48px,7vw,96px) clamp(64px,9vw,120px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(50% 45% at 70% 40%,#2ee06e22,transparent 70%),radial-gradient(35% 35% at 15% 10%,#ffffff0d,transparent 70%);pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;padding:6px 14px 6px 6px;border-radius:999px;background:var(--s2);border:1px solid var(--line);margin-bottom:26px}
+.tag b{background:var(--acc);color:#04130a;border-radius:999px;padding:2px 10px;font-family:Archivo,sans-serif;font-weight:800;font-size:12px}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:900;line-height:1.08;letter-spacing:-.02em}
+.hero p{color:var(--ink2);font-size:clamp(16px,1.6vw,18px);margin:24px 0 32px;max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:13px;color:var(--ink3);margin-top:16px}
+.screen{position:relative;border-radius:22px;padding:10px;background:linear-gradient(160deg,#2a2e34,#0c0d10);box-shadow:0 40px 120px -30px #000,0 0 0 1px #ffffff14,0 0 80px -20px #2ee06e40}
+.screen video{display:block;width:100%;aspect-ratio:1080/752;border-radius:14px;background:#000;object-fit:cover}
+.live{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;background:#000000b0;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acc2);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top"><div class="in">
+  <div>
+    <span class="tag"><b>NEW</b>Draw IQ に 3Dアニメーション機能</span>
+    <h1>作戦が、<br>動き出す。</h1>
+    <p>描いた作戦板が、ワンタップで3Dのアリーナに。選手が実際にコートを走る映像で、プレーの意図をそのまま伝えられます。</p>
     <div class="cta">
-      <a class="btn btn-a" href="https://draw-iq-iota.vercel.app">14日間、無料でためす</a>
-      <a class="btn btn-b" href="#pricing">料金を見る</a>
-      <span class="cta-note">Googleアカウントだけで始められます。トライアル中の解約に費用はかかりません。</span>
+      <a class="btn p" href="https://draw-iq-iota.vercel.app">14日間、無料でためす</a>
+      <a class="btn g" href="#3d">3D機能を見る</a>
+    </div>
+    <div class="note">Googleアカウントだけで開始。トライアル中の解約に費用はかかりません。</div>
+  </div>
+  <div class="screen">
+    <video src="draw3d.mp4" poster="poster-3d.jpg" autoplay muted loop playsinline preload="auto" aria-label="Draw IQで作った作戦板を3Dアニメーションで再生している画面"></video>
+    <span class="live"><i></i>実際の画面</span>
+  </div>
+</div></header>
+
+<style>
+.strip{border-block:1px solid var(--line);background:var(--s1)}
+.strip .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip div{padding:26px 20px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-size:clamp(28px,3.6vw,42px);line-height:1.1}
+.strip span{font-size:13px;color:var(--ink2)}
+@media(max-width:760px){.strip .in{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div{padding:20px 16px}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<div class="strip"><div class="in">
+  <div><b class="en">3</b><span>アプリをひとつの月額で</span></div>
+  <div><b class="en">2D→3D</b><span>作戦板をそのまま立体化</span></div>
+  <div><b class="en">¥980</b><span>月額・全アプリ込み</span></div>
+  <div><b class="en">14 DAYS</b><span>無料トライアル</span></div>
+</div></div>
+
+<style>
+.flow3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;margin-top:56px}
+.shot{margin:0}
+.shot img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+.shot figcaption{display:flex;gap:12px;align-items:baseline;margin-top:14px;font-size:14px;color:var(--ink2)}
+.shot figcaption b{color:var(--ink);font-size:16px}
+.arrow{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#04130a;font-size:13px;font-weight:900;font-family:Archivo,sans-serif;box-shadow:0 0 40px #2ee06e66}
+@media(max-width:760px){.flow3{grid-template-columns:minmax(0,1fr)}.arrow{margin:0 auto;transform:rotate(90deg)}}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
+.feats div{background:var(--s1);padding:28px 26px}
+.feats h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.feats p{margin:0;font-size:14.5px;color:var(--ink2)}
+.feats small{display:inline-block;font-size:12px;color:var(--acc);font-weight:700;margin-bottom:10px}
+@media(max-width:820px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="3d"><div class="in">
+  <div class="kick">New in Draw IQ</div>
+  <h2 class="h2">描いた2Dが、<br>そのまま3Dで再生される。</h2>
+  <p class="sub">新しくアプリを覚える必要はありません。いつも通り Draw IQ で作戦板を描いて、画面下の3Dボタンを押すだけ。フレームごとの動きが、立体の選手のアニメーションに置き換わります。</p>
+  <div class="flow3">
+    <figure class="shot"><img src="poster-2d.jpg" alt="Draw IQの2D作戦板で選手の配置と動きを描いている画面" loading="lazy"><figcaption><b>1. 描く</b>いつもの作戦板でフレームを作る</figcaption></figure>
+    <div class="arrow">3D</div>
+    <figure class="shot"><img src="poster-3d.jpg" alt="同じプレーを3Dアリーナで選手が動くアニメーションとして再生している画面" loading="lazy"><figcaption><b>2. 再生する</b>同じプレーを3Dアリーナで</figcaption></figure>
+  </div>
+  <div class="feats">
+    <div><small>Camera</small><h3>3つの視点</h3><p>全体を見下ろす「俯瞰」、試合中継のような「放送」、選手と同じ高さの「目線」。伝えたいことに合わせて切り替えられます。</p></div>
+    <div><small>Focus</small><h3>スポットライトと番号</h3><p>選手の足元を照らすスポットと番号表示で、誰がどこへ動くかがひと目でわかります。</p></div>
+    <div><small>Share</small><h3>そのまま録画</h3><p>再生速度を変えながら、画面の録画ボタンで動画に。選手への共有は、この動画を送るだけ。</p></div>
+  </div>
+</div></section>
+
+<style>
+.ex{border-top:1px solid var(--line)}
+.ex .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ex.rev .in>.phone{order:-1}
+.ex .nm{font-size:clamp(44px,6vw,72px);line-height:1;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chips span{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid var(--c);color:var(--c)}
+.chips span.f{background:var(--c);color:#07080a}
+.ex .h2{margin-top:22px}
+.ex ol{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.ex li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ex li .n{font-size:30px;line-height:1;color:var(--c)}
+.ex li h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.ex li p{margin:0;font-size:14.5px;color:var(--ink2)}
+.phone{position:relative;width:min(100%,340px);margin-inline:auto;padding:10px;border-radius:40px;background:linear-gradient(160deg,#2a2e34,#0c0d10);box-shadow:0 40px 100px -30px #000,0 0 0 1px #ffffff14,0 0 90px -30px var(--g)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:31px;background:#000;object-fit:cover}
+@media(max-width:900px){.ex .in{grid-template-columns:minmax(0,1fr)}.ex.rev .in>.phone{order:0}}
+</style>
+
+<section class="ex" id="stat" style="--c:#2ee06e;--g:#2ee06e55"><div class="in">
+  <div>
+    <div class="nm en">Stat IQ</div>
+    <div class="chips"><span>iPad</span><span class="f">iPhone対応</span><span>オフライン記録</span></div>
+    <h2 class="h2">試合終了と同時に、<br>レポートが完成する。</h2>
+    <p class="sub">スタッツはまだ紙でつけていませんか。ベンチでコートをタップするだけで、ボックススコアもゾーン別のシュート成功率も自動で集計されます。</p>
+    <ol>
+      <li><span class="n en">1</span><div><h3>選手を登録</h3><p>対戦相手・日付・クォーター数と、両チームの選手を入れて試合開始。</p></div></li>
+      <li><span class="n en">2</span><div><h3>コートをタップしてシュート記録</h3><p>打った位置をタップして成功・失敗を記録。リバウンドやアシスト、ターンオーバーも選手ごとに。</p></div></li>
+      <li><span class="n en">3</span><div><h3>ボックススコアとゾーン別FG%を自動集計</h3><p>14ゾーンのヒートマップとシュート分布で、どこから決めて、どこで外しているかが一瞬でわかります。</p></div></li>
+      <li><span class="n en">4</span><div><h3>PDFでそのまま共有</h3><p>チームと選手一人ひとりのシュートチャートをPDFに。集計作業はゼロです。</p></div></li>
+    </ol>
+  </div>
+  <div class="phone"><video src="statiq.mp4" poster="statiq.jpg" muted loop playsinline preload="metadata" aria-label="Stat IQで選手登録からシュート記録、自動集計、PDF出力までを紹介する動画"></video></div>
+</div></section>
+
+<section class="ex rev" id="play" style="--c:#ff7a1a;--g:#ff7a1a55"><div class="in">
+  <div>
+    <div class="nm en">Play IQ</div>
+    <div class="chips"><span>iPad</span><span class="f">iPhone対応</span><span>どの競技でも</span></div>
+    <h2 class="h2">見たい場面だけ、<br>押せばすぐ再生。</h2>
+    <p class="sub">試合の動画を、毎回最初から全部見返す必要はありません。見ながらタグをつけるだけで、プレー集がその場で出来上がります。YouTubeの公開・限定公開動画、ライブ配信にも対応しています。</p>
+    <ol>
+      <li><span class="n en">1</span><div><h3>ボタンひとつでタグ付け</h3><p>得点、リバウンド、ターンオーバー、トラップ型プレス。動画を見ながらタップするだけです。</p></div></li>
+      <li><span class="n en">2</span><div><h3>試合をまたいでプレーを集計</h3><p>「トラップ型プレスだけ」のように、複数の試合から同じプレーを集めるのも簡単です。</p></div></li>
+      <li><span class="n en">3</span><div><h3>見たい場面だけを連続再生</h3><p>タグを選べば該当シーンが順番に流れます。そのままミーティングが始められます。</p></div></li>
+    </ol>
+  </div>
+  <div class="phone"><video src="playiq.mp4" poster="playiq.jpg" muted loop playsinline preload="metadata" aria-label="Play IQでタグ付け、試合をまたいだ集計、連続再生を紹介する動画"></video></div>
+</div></section>
+
+<style>
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px}
+.pains div{border-top:2px solid var(--ink);padding-top:20px}
+.pains h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.pains p{margin:0;color:var(--ink2);font-size:15px}
+@media(max-width:760px){.pains{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section style="background:var(--s1);border-block:1px solid var(--line)"><div class="in">
+  <div class="kick">The problem</div>
+  <h2 class="h2">現場の時間は、準備と振り返りに消えていく。</h2>
+  <div class="pains">
+    <div><h3>ホワイトボードでは伝わらない</h3><p>動きのあるプレーを、止まった図で説明しきれない。</p></div>
+    <div><h3>記録が紙のまま埋もれる</h3><p>スコアもノートも集めたきり、次の練習に返せていない。</p></div>
+    <div><h3>映像を見返せない</h3><p>撮ってはいるけれど、60分を通しで見る時間はどこにもない。</p></div>
+  </div>
+</div></section>
+
+<style>
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.app{position:relative;display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:30px 28px;overflow:hidden;transition:border-color .2s}
+.app:hover{border-color:#3a3f46}
+.app .nm{font-size:34px;line-height:1}
+.app .role{font-size:13px;color:var(--ink3);margin:8px 0 18px}
+.app p{margin:0 0 20px;color:var(--ink2);font-size:15px;flex:1}
+.app ul{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.app li{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--s2);color:var(--ink2)}
+.app li.n{background:#2ee06e1f;color:var(--acc)}
+.app a{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.app a:hover{color:var(--acc)}
+.app.hl{border-color:#2ee06e55;background:linear-gradient(180deg,#2ee06e14,var(--s1) 50%)}
+@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="apps"><div class="in">
+  <div class="kick">The lineup</div>
+  <h2 class="h2">描く。記録する。見返す。</h2>
+  <p class="sub">始めるのは1本からで構いません。3本とも同じ月額に含まれているので、必要になった順に使い始められます。</p>
+  <div class="apps">
+    <article class="app hl">
+      <div class="nm en">Draw IQ</div><div class="role">動く作戦板</div>
+      <p>フレームを並べてプレーをアニメーションに。新たに3D再生にも対応し、描いた作戦を立体の選手の動きで見せられます。</p>
+      <ul><li class="n">3Dアニメーション</li><li>2Dアニメーション</li><li>テンプレート</li><li>動画・PDF書き出し</li></ul>
+      <a href="https://draw-iq-iota.vercel.app">Draw IQ を開く →</a>
+    </article>
+    <article class="app">
+      <div class="nm en">Stat IQ</div><div class="role">試合スタッツ</div>
+      <p>iPadで試合中に打てるスタッツ。14ゾーンのヒートマップ、選手ごとの累計とランキング、試合後のPDF出力まで。</p>
+      <ul><li class="n">iPhone対応</li><li>14ゾーン ヒートマップ</li><li>累計スタッツ</li><li>PDF出力</li><li>オフライン対応</li></ul>
+      <a href="#stat">使い方を見る ↑</a>&nbsp;&nbsp;<a href="https://stat-iq.vercel.app">Stat IQ を開く →</a>
+    </article>
+    <article class="app">
+      <div class="nm en">Play IQ</div><div class="role">映像タグ付け</div>
+      <p>YouTubeの試合動画にタグを打って、見たい場面だけを並べて再生。限定公開やライブ配信にも対応し、どの競技でも使えます。</p>
+      <ul><li class="n">iPhone対応</li><li>タグ付け</li><li>連続再生</li><li>選手別の割り当て</li><li>試合横断の集計</li></ul>
+      <a href="#play">使い方を見る ↑</a>&nbsp;&nbsp;<a href="https://play-iq.vercel.app">Play IQ を開く →</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.fw{background:var(--s1);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.steps div{padding:28px 24px 0 0;position:relative}
+.steps div::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:56px;background:var(--c)}
+.steps .jp{font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.2}
+.steps .e{font-size:14px;color:var(--ink3);margin:2px 0 12px}
+.steps p{margin:0;font-size:14.5px;color:var(--ink2)}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+</style>
+<section class="fw"><div class="in">
+  <div class="kick">Philosophy</div>
+  <h2 class="h2">すべてのアプリが、<br>ひとつの指導観でつながる。</h2>
+  <p class="sub">がむしゃらさではなく、考えて動けるチームを作る。記録も、作戦も、振り返りも、同じ4段階で扱います。寄せ集めのツールとは、ここが違います。</p>
+  <div class="steps">
+    <div style="--c:#f5a524"><div class="jp">認知</div><div class="e en">Perception</div><p>何が起きているかを見る。スタッツとヒートマップが、見えていなかったものを可視化します。</p></div>
+    <div style="--c:#4c8dff"><div class="jp">判断</div><div class="e en">Judgment</div><p>その状況をどう読むか。映像のタグ付けで、同じ場面を並べて比べられます。</p></div>
+    <div style="--c:#a77bff"><div class="jp">選択</div><div class="e en">Selection</div><p>どの手を選ぶか。作戦板で選択肢を描き、3Dで見せて、選手と言葉を揃えます。</p></div>
+    <div style="--c:var(--acc2)"><div class="jp">実行</div><div class="e en">Execution</div><p>やり切れたか。次の試合の記録に返して、変化を数字で確かめます。</p></div>
+  </div>
+</div></section>
+
+<style>
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.card{position:relative;border-radius:24px;padding:clamp(28px,4vw,44px);background:radial-gradient(80% 60% at 100% 0%,#2ee06e26,transparent 60%),var(--s1);border:1px solid #2ee06e55}
+.card .pn{font-size:15px;font-weight:700;color:var(--ink2)}
+.amt{display:flex;align-items:baseline;gap:8px;margin:10px 0 4px}
+.amt b{font-size:clamp(64px,9vw,104px);line-height:1;letter-spacing:-.03em}
+.amt span{color:var(--ink2)}
+.card .yr{font-size:14px;color:var(--ink2)}
+.card ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px}
+.card li{display:flex;gap:12px;font-size:15px}
+.card li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%2304130a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.card .btn{width:100%}
+.legacy{margin-top:20px;font-size:13.5px;color:var(--ink2);padding:14px 16px;border-radius:12px;background:var(--s2)}
+.legacy b{color:var(--ink)}
+@media(max-width:900px){.price{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pricing"><div class="in price">
+  <div>
+    <div class="kick">Pricing</div>
+    <h2 class="h2">プランは、<br>ひとつだけ。</h2>
+    <p class="sub">アプリごとに選んで買う必要はありません。目的がひとつでも損をしないように、すべてをひとつの月額にまとめました。</p>
+  </div>
+  <div class="card">
+    <div class="pn">IQ Series ― 全アプリ</div>
+    <div class="amt"><b class="en">¥980</b><span>/ 月</span></div>
+    <div class="yr">年払いなら ¥9,800（2か月ぶんおトク）</div>
+    <ul>
+      <li>Draw IQ ― 2D・3Dアニメーション、動画・PDF書き出し</li>
+      <li>Stat IQ ― 試合スタッツ、ゾーン別FG%、PDF出力（iPhone対応）</li>
+      <li>Play IQ ― 映像タグ付けと連続再生（iPhone対応）</li>
+      <li>チーム・選手の登録数は無制限</li>
+      <li>最初の14日間は無料、期間中の解約は費用なし</li>
+    </ul>
+    <a class="btn p" href="https://draw-iq-iota.vercel.app">14日間、無料でためす</a>
+  </div>
+</div></section>
+
+<style>
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.start div{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--s1)}
+.start .n{font-size:44px;line-height:1;color:var(--acc)}
+.start h3{font-size:18px;font-weight:700;margin:16px 0 8px}
+.start p{margin:0;font-size:14.5px;color:var(--ink2)}
+@media(max-width:760px){.start{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section style="padding-top:0"><div class="in">
+  <div class="kick">Get started</div>
+  <h2 class="h2">使い始めるまで、3ステップ。</h2>
+  <div class="start">
+    <div><div class="n en">1</div><h3>Googleでログイン</h3><p>インストール不要。iPadでもスマホでも、ブラウザからそのまま開けます。</p></div>
+    <div><div class="n en">2</div><h3>チームと選手を登録</h3><p>背番号と呼び名を入れるだけ。ここから記録を取り始められます。</p></div>
+    <div><div class="n en">3</div><h3>作戦を1枚描いて、3Dで見る</h3><p>次の練習の前に、まず1プレー。14日間は無料で全機能をためせます。</p></div>
+  </div>
+</div></section>
+
+<style>
+.maker{background:var(--s1);border-top:1px solid var(--line)}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:48px}
+.mk p{color:var(--ink2);margin:0 0 16px}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts span{color:var(--ink3)}
+.facts b{text-align:right;font-weight:700}
+@media(max-width:820px){.mk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="maker" id="maker"><div class="in">
+  <div class="kick">Built on the court</div>
+  <h2 class="h2">現場の指導者が、<br>自分のチームのために作った。</h2>
+  <div class="mk">
+    <div>
+      <p>IQ Series は、受託開発でも企画会議でもなく、中学校女子バスケットボール部の指導現場から生まれました。開発者自身が毎日コートに立ち、自分のチームの練習と試合で使いながら作り直しています。</p>
+      <p>試合中に片手で押せること、体育館のWi-Fiが切れても記録が消えないこと、印刷して保護者に渡せること。実際に困ったところから足された機能ばかりです。</p>
+      <p>3Dアニメーションも同じです。止まった図では伝わりきらない「動き」を、選手が自分の目で見て理解できるように作りました。</p>
+    </div>
+    <div class="facts">
+      <div><span>開発・運営</span><b>中学校女子バスケットボール部 指導者</b></div>
+      <div><span>競技歴</span><b>中学〜大学 10年</b></div>
+      <div><span>資格</span><b>JBA公認コーチライセンス C級</b></div>
+      <div><span>想定している現場</span><b>中学部活 / ミニバス / 高校・クラブ</b></div>
+      <div><span>推奨環境</span><b>iPad（ブラウザで動くPWA）</b></div>
     </div>
   </div>
-</header>
+</div></section>
 
-<section style="padding-block:0">
-  <div class="wrap">
-    <div class="pains">
-      <div class="pain"><p><strong>ホワイトボードでは伝わらない</strong>動きのあるプレーを、止まった図で説明しきれない。</p></div>
-      <div class="pain"><p><strong>記録が紙のまま埋もれる</strong>スコアもノートも集めたきり、次の練習に返せていない。</p></div>
-      <div class="pain"><p><strong>映像を見返せない</strong>撮ってはいるけれど、60分を通しで見る時間はどこにもない。</p></div>
-    </div>
-  </div>
-</section>
+<style>
+.final{text-align:center;padding-block:clamp(80px,12vw,150px);background:radial-gradient(60% 70% at 50% 100%,#2ee06e22,transparent 70%)}
+.final h2{font-size:clamp(36px,6vw,72px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.final p{color:var(--ink2);margin:20px auto 34px}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding-block:40px 48px;font-size:13.5px;color:var(--ink3)}
+footer .in{display:grid;gap:18px}
+.fl{display:flex;flex-wrap:wrap;gap:8px 24px}
+.fl a{text-decoration:none;color:var(--ink2)}.fl a:hover{color:var(--ink)}
+footer .logo{font-size:20px}
+.draft{font-size:12.5px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+</style>
+<section class="final"><div class="in">
+  <h2>次の練習から、<br>作戦を動かそう。</h2>
+  <p>14日間無料。Googleアカウントだけで始められます。</p>
+  <div class="cta"><a class="btn p" href="https://draw-iq-iota.vercel.app">無料ではじめる</a><a class="btn g" href="#pricing">料金を見る</a></div>
+</div></section>
 
-<section>
-  <div class="wrap">
-    <div class="shead">
-      <div class="eyebrow">Three tools</div>
-      <h2>描く、記録する、見返す。その3つだけに絞りました</h2>
-      <p>使い始めるのは1本からで構いません。3本とも同じ月額に含まれているので、必要になった順に足していけます。</p>
-    </div>
+<footer><div class="in">
+  <a class="logo en" href="#top"><i></i>IQ SERIES</a>
+  <div class="fl"><a href="https://draw-iq-iota.vercel.app">Draw IQ</a><a href="https://stat-iq.vercel.app">Stat IQ</a><a href="https://play-iq.vercel.app">Play IQ</a><a href="#pricing">料金</a></div>
+  <div class="fl"><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法に基づく表記</a><a href="mailto:lifesyo4030@gmail.com">お問い合わせ</a></div>
+  <div>© IQ Series</div>
+</div></footer>
 
-    <div class="paid">
-      <div class="grid3">
-        <article class="app">
-          <h3>Draw IQ <span class="en">Strategy Board</span></h3>
-          <p>動く作戦板。フレームを並べてプレーをアニメーションにし、リンクで選手に共有できます。動画とPDFでの書き出しにも対応。</p>
-          <ul class="feat"><li>アニメーション</li><li>テンプレート</li><li>共有リンク</li><li>動画・PDF書き出し</li></ul>
-          <a class="applink" href="https://draw-iq-iota.vercel.app">Draw IQ を開く →</a>
-        </article>
-        <article class="app">
-          <h3>Stat IQ <span class="en">Stats Tracker</span></h3>
-          <p>iPadで試合中に打てるスタッツ。14ゾーンのヒートマップ、選手ごとの累計とランキング、試合後のPDF出力まで。オフラインでも記録できます。</p>
-          <ul class="feat"><li>14ゾーン ヒートマップ</li><li>累計スタッツ</li><li>PDF出力</li><li>オフライン対応</li></ul>
-          <a class="applink" href="https://stat-iq.vercel.app">Stat IQ を開く →</a>
-        </article>
-        <article class="app">
-          <h3>Play IQ <span class="en">Video Tagging</span></h3>
-          <p>試合映像にタグを打って、見たい場面だけを並べて再生。選手ごとの割り当てや、複数試合をまたいだ一覧にも対応します。</p>
-          <ul class="feat"><li>タグ付け</li><li>プレイリスト再生</li><li>選手別の割り当て</li><li>試合横断の一覧</li></ul>
-          <a class="applink" href="https://play-iq.vercel.app">Play IQ を開く →</a>
-        </article>
-      </div>
-      <div class="addon">3つとも、ひとつの月額に含まれます。<b>どれか1本だけを選ぶ必要はありません。</b></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="fw">
-      <div class="eyebrow">Framework</div>
-      <h2 style="font-size:clamp(22px,3.2vw,30px); font-weight:900; margin:10px 0 14px">全部のアプリが、ひとつの指導観でつながっています</h2>
-      <p style="margin:0; color:var(--ink-2); max-width:44em; font-size:15px">がむしゃらさではなく、考えて動けるチームを作る。そのために、記録も、作戦も、振り返りも、同じ4段階で扱います。バラバラのツールを寄せ集めるのとは、ここが違います。</p>
-      <div class="steps">
-        <div class="step" style="--c:var(--orange)"><div class="en">Perception</div><div class="jp">認知</div><p>何が起きているかを見る。スタッツとヒートマップが、見えていなかったものを可視化します。</p></div>
-        <div class="step" style="--c:var(--blue)"><div class="en">Judgment</div><div class="jp">判断</div><p>その状況をどう読むか。映像のタグ付けで、同じ場面を並べて比べられます。</p></div>
-        <div class="step" style="--c:var(--purple)"><div class="en">Selection</div><div class="jp">選択</div><p>どの手を選ぶか。作戦板で選択肢を描き、選手と言葉を揃えます。</p></div>
-        <div class="step" style="--c:var(--pink)"><div class="en">Execution</div><div class="jp">実行</div><p>やり切れたか。次の試合の記録に返して、変化を数字で確かめます。</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="shead">
-      <div class="eyebrow">Pricing</div>
-      <h2>迷わないように、プランはひとつだけ</h2>
-      <p>アプリごとに買うものを選ぶ必要はありません。3つとも、ひとつの月額に含まれています。</p>
-    </div>
-    <div class="plans single">
-      <div class="plan main">
-        <div class="pname">IQ Series</div>
-        <div class="ptag">3つのアプリを、まとめて</div>
-        <div class="price"><span class="n">980</span><span class="u">円 / 月</span></div>
-        <div class="price-sub">年払いなら 9,800円（2か月ぶん、おトクになります）</div>
-        <ul class="plist">
-          <li>Draw IQ ― 動く作戦板、共有リンク、動画・PDF書き出し</li>
-          <li>Stat IQ ― 試合スタッツ、ヒートマップ、PDF出力</li>
-          <li>Play IQ ― 映像タグ付けとクリップ再生</li>
-          <li>チームと選手の登録数に上限はありません</li>
-          <li>最初の14日間は無料。期間中の解約に費用はかかりません</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="shead">
-      <div class="eyebrow">How to start</div>
-      <h2>使い始めるまで、3つ</h2>
-    </div>
-    <div class="flow">
-      <div class="fstep"><div class="num">STEP 01</div><h3>Googleでログイン</h3><p>アプリのインストールは不要です。スマホでもiPadでも、ブラウザからそのまま開けます。</p></div>
-      <div class="fstep"><div class="num">STEP 02</div><h3>チームと選手を登録</h3><p>背番号と呼び名を入れるだけ。ここまでで、記録を取り始められます。</p></div>
-      <div class="fstep"><div class="num">STEP 03</div><h3>次の練習から使う</h3><p>まずは作戦板を1枚描くところから。14日間は無料で、全機能をためせます。</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="shead">
-      <div class="eyebrow">Who made this</div>
-      <h2>現場の顧問が、自分のチームのために作りました</h2>
-    </div>
-    <div class="maker">
-      <div>
-        <p>IQ Series は、受託開発でも企画会議でもなく、中学校女子バスケットボール部の指導現場から生まれました。開発者自身が毎日コートに立ち、自分のチームの練習と試合で使いながら作り直しています。</p>
-        <p>だから機能の粒度が現場寄りです。試合中に片手で押せること、体育館のWi-Fiが切れても記録が消えないこと、印刷して保護者に渡せること。実際に困ったところから足された機能ばかりです。</p>
-        <p>スタッツも飾りではありません。自チームの記録を積み上げ、プレスをかけられた局面でターンオーバーが増えること、第4クォーターに得点が伸びないことといった課題を実際に洗い出してきました。その作業で必要になったものが、そのまま機能になっています。</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><span class="k">開発・運営</span><span class="v">中学校女子バスケットボール部 指導者</span></div>
-        <div class="fact"><span class="k">競技歴</span><span class="v">中学〜大学 10年</span></div>
-        <div class="fact"><span class="k">想定している現場</span><span class="v">中学部活 / ミニバス / 高校・クラブ</span></div>
-        <div class="fact"><span class="k">アプリの形式</span><span class="v">ブラウザで動くPWA</span></div>
-        <div class="fact"><span class="k">データの保存先</span><span class="v">Google ログインに紐づくクラウド</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="mark" style="margin-bottom:20px">
-      <span class="a" style="font-size:22px">IQ SERIES</span>
-    </div>
-    <div class="flinks">
-      <a href="#pricing">料金</a>
-      <a href="https://draw-iq-iota.vercel.app">Draw IQ</a>
-      <a href="https://stat-iq.vercel.app">Stat IQ</a>
-      <a href="https://play-iq.vercel.app">Play IQ</a>
-    </div>
-    <div class="flinks">
-      <a href="terms.html">利用規約</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="tokushoho.html">特定商取引法に基づく表記</a>
-      <a href="mailto:lifesyo4030@gmail.com">お問い合わせ</a>
-    </div>
-    <p style="margin:0">© IQ Series</p>
-  </div>
-</footer>
+<script>
+{
+  const v=document.querySelector('.screen video');
+  if(v){const p=v.play();if(p&&p.catch)p.catch(()=>{});
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}}
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const reels=document.querySelectorAll('.phone video');
+  if(rm){reels.forEach(r=>r.controls=true)}
+  else if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{const r=e.target;if(e.isIntersecting){const q=r.play();if(q&&q.catch)q.catch(()=>{})}else r.pause()}),{threshold:.35});
+    reels.forEach(r=>io.observe(r));
+  }else reels.forEach(r=>{r.autoplay=true;r.play().catch(()=>{})});
+}
+</script>
 </body>
 </html>
