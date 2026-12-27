@@ -12,7 +12,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2,h3{margin:0;text-wrap:balance;word-break:auto-phrase}
+.nw{display:inline-block}
 .in{max-width:var(--w);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
 .en{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;letter-spacing:-.01em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}
@@ -23,7 +24,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 section{padding-block:clamp(72px,11vw,140px)}
 .kick{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:14px}
-.h2{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.h2{font-size:clamp(26px,5vw,52px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
 .sub{color:var(--ink2);max-width:36em;margin:18px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -83,11 +84,11 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 <style>
 .strip{border-block:1px solid var(--line);background:var(--s1)}
 .strip .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.strip div{padding:26px 20px;border-left:1px solid var(--line)}
-.strip div:first-child{border-left:0;padding-left:0}
+.strip .in>div{padding:26px 20px;border-left:1px solid var(--line)}
+.strip .in>div:first-child{border-left:0;padding-left:0}
 .strip b{display:block;font-size:clamp(28px,3.6vw,42px);line-height:1.1}
 .strip span{font-size:13px;color:var(--ink2)}
-@media(max-width:760px){.strip .in{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div{padding:20px 16px}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.strip .in{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .in>div{padding:20px 16px}.strip .in>div:nth-child(3){border-left:0;padding-left:0}.strip .in>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 </style>
 <div class="strip"><div class="in">
   <div><b class="en">3</b><span>アプリをひとつの月額で</span></div>
@@ -105,7 +106,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .arrow{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#04130a;font-size:13px;font-weight:900;font-family:Archivo,sans-serif;box-shadow:0 0 40px #2ee06e66}
 @media(max-width:760px){.flow3{grid-template-columns:minmax(0,1fr)}.arrow{margin:0 auto;transform:rotate(90deg)}}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
-.feats div{background:var(--s1);padding:28px 26px}
+.feats>div{background:var(--s1);padding:28px 26px}
 .feats h3{font-size:18px;font-weight:700;margin-bottom:8px}
 .feats p{margin:0;font-size:14.5px;color:var(--ink2)}
 .feats small{display:inline-block;font-size:12px;color:var(--acc);font-weight:700;margin-bottom:10px}
@@ -113,7 +114,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <section id="3d"><div class="in">
   <div class="kick">New in Draw IQ</div>
-  <h2 class="h2">描いた2Dが、<br>そのまま3Dで再生される。</h2>
+  <h2 class="h2">描いた2Dが、<br><span class="nw">そのまま3Dで</span><span class="nw">再生される。</span></h2>
   <p class="sub">新しくアプリを覚える必要はありません。いつも通り Draw IQ で作戦板を描いて、画面下の3Dボタンを押すだけ。フレームごとの動きが、立体の選手のアニメーションに置き換わります。</p>
   <div class="flow3">
     <figure class="shot"><img src="poster-2d.jpg" alt="Draw IQの2D作戦板で選手の配置と動きを描いている画面" loading="lazy"><figcaption><b>1. 描く</b>いつもの作戦板でフレームを作る</figcaption></figure>
@@ -155,7 +156,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
     <ol>
       <li><span class="n en">1</span><div><h3>選手を登録</h3><p>対戦相手・日付・クォーター数と、両チームの選手を入れて試合開始。</p></div></li>
       <li><span class="n en">2</span><div><h3>コートをタップしてシュート記録</h3><p>打った位置をタップして成功・失敗を記録。リバウンドやアシスト、ターンオーバーも選手ごとに。</p></div></li>
-      <li><span class="n en">3</span><div><h3>ボックススコアとゾーン別FG%を自動集計</h3><p>14ゾーンのヒートマップとシュート分布で、どこから決めて、どこで外しているかが一瞬でわかります。</p></div></li>
+      <li><span class="n en">3</span><div><h3><span class="nw">ボックススコアと</span><span class="nw">ゾーン別FG%を</span><span class="nw">自動集計</span></h3><p>14ゾーンのヒートマップとシュート分布で、どこから決めて、どこで外しているかが一瞬でわかります。</p></div></li>
       <li><span class="n en">4</span><div><h3>PDFでそのまま共有</h3><p>チームと選手一人ひとりのシュートチャートをPDFに。集計作業はゼロです。</p></div></li>
     </ol>
   </div>
@@ -179,14 +180,14 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 
 <style>
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px}
-.pains div{border-top:2px solid var(--ink);padding-top:20px}
+.pains>div{border-top:2px solid var(--ink);padding-top:20px}
 .pains h3{font-size:19px;font-weight:700;margin-bottom:8px}
 .pains p{margin:0;color:var(--ink2);font-size:15px}
 @media(max-width:760px){.pains{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section style="background:var(--s1);border-block:1px solid var(--line)"><div class="in">
   <div class="kick">The problem</div>
-  <h2 class="h2">現場の時間は、準備と振り返りに消えていく。</h2>
+  <h2 class="h2"><span class="nw">現場の時間は、</span><span class="nw">準備と振り返りに</span><span class="nw">消えていく。</span></h2>
   <div class="pains">
     <div><h3>ホワイトボードでは伝わらない</h3><p>動きのあるプレーを、止まった図で説明しきれない。</p></div>
     <div><h3>記録が紙のまま埋もれる</h3><p>スコアもノートも集めたきり、次の練習に返せていない。</p></div>
@@ -211,7 +212,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <section id="apps"><div class="in">
   <div class="kick">The lineup</div>
-  <h2 class="h2">描く。記録する。見返す。</h2>
+  <h2 class="h2"><span class="nw">描く。</span><span class="nw">記録する。</span><span class="nw">見返す。</span></h2>
   <p class="sub">始めるのは1本からで構いません。3本とも同じ月額に含まれているので、必要になった順に使い始められます。</p>
   <div class="apps">
     <article class="app hl">
@@ -238,8 +239,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 <style>
 .fw{background:var(--s1);border-block:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
-.steps div{padding:28px 24px 0 0;position:relative}
-.steps div::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:56px;background:var(--c)}
+.steps>div{padding:28px 24px 0 0;position:relative}
+.steps>div::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:56px;background:var(--c)}
 .steps .jp{font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.2}
 .steps .e{font-size:14px;color:var(--ink3);margin:2px 0 12px}
 .steps p{margin:0;font-size:14.5px;color:var(--ink2)}
@@ -247,7 +248,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <section class="fw"><div class="in">
   <div class="kick">Philosophy</div>
-  <h2 class="h2">すべてのアプリが、<br>ひとつの指導観でつながる。</h2>
+  <h2 class="h2">すべてのアプリが、<br><span class="nw">ひとつの指導観で</span><span class="nw">つながる。</span></h2>
   <p class="sub">がむしゃらさではなく、考えて動けるチームを作る。記録も、作戦も、振り返りも、同じ4段階で扱います。寄せ集めのツールとは、ここが違います。</p>
   <div class="steps">
     <div style="--c:#f5a524"><div class="jp">認知</div><div class="e en">Perception</div><p>何が起きているかを見る。スタッツとヒートマップが、見えていなかったものを可視化します。</p></div>
@@ -296,7 +297,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 
 <style>
 .start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
-.start div{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--s1)}
+.start>div{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--s1)}
 .start .n{font-size:44px;line-height:1;color:var(--acc)}
 .start h3{font-size:18px;font-weight:700;margin:16px 0 8px}
 .start p{margin:0;font-size:14.5px;color:var(--ink2)}
@@ -304,7 +305,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <section style="padding-top:0"><div class="in">
   <div class="kick">Get started</div>
-  <h2 class="h2">使い始めるまで、3ステップ。</h2>
+  <h2 class="h2"><span class="nw">使い始めるまで、</span><span class="nw">3ステップ。</span></h2>
   <div class="start">
     <div><div class="n en">1</div><h3>Googleでログイン</h3><p>インストール不要。iPadでもスマホでも、ブラウザからそのまま開けます。</p></div>
     <div><div class="n en">2</div><h3>チームと選手を登録</h3><p>背番号と呼び名を入れるだけ。ここから記録を取り始められます。</p></div>
@@ -317,14 +318,14 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:48px}
 .mk p{color:var(--ink2);margin:0 0 16px}
 .facts{border-top:1px solid var(--line)}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts>div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .facts span{color:var(--ink3)}
 .facts b{text-align:right;font-weight:700}
 @media(max-width:820px){.mk{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="maker" id="maker"><div class="in">
   <div class="kick">Built on the court</div>
-  <h2 class="h2">現場の指導者が、<br>自分のチームのために作った。</h2>
+  <h2 class="h2">現場の指導者が、<br><span class="nw">自分のチームのために</span><span class="nw">作った。</span></h2>
   <div class="mk">
     <div>
       <p>IQ Series は、受託開発でも企画会議でもなく、中学校女子バスケットボール部の指導現場から生まれました。開発者自身が毎日コートに立ち、自分のチームの練習と試合で使いながら作り直しています。</p>
